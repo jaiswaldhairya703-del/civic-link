@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-civic-primary: #0F172A;
+  --color-civic-accent: #2563EB;
+  --color-civic-emerald: #059669;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-slate-800 font-sans antialiased border-civic-accent border-t-4;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .hd-card {
+    @apply bg-white p-4 rounded-xl shadow-sm border border-slate-200 transition-all hover:border-civic-accent/30;
+  }
+  
+  /* High Contrast / Accessibility Overrides */
+  .is-high-contrast {
+    @apply bg-black text-white;
+  }
+
+  .is-high-contrast .hd-card {
+    @apply bg-black border-2 border-white text-white shadow-none hover:border-civic-accent;
+  }
+
+  .is-high-contrast .primary-button {
+    @apply bg-white text-black border-2 border-white font-black hover:bg-slate-200;
+    background-image: none;
+  }
+
+  .is-high-contrast .secondary-button {
+    @apply bg-black text-white border-2 border-white font-black hover:bg-slate-800;
+  }
+
+  .is-high-contrast nav {
+    @apply bg-black border-r-2 border-white;
+  }
+
+  .is-high-contrast .chat-msg-bot {
+    @apply bg-black border border-white text-white;
+  }
+
+  .is-high-contrast .chat-msg-user {
+    @apply bg-white text-black border border-white;
+  }
+
+  /* Screen Reader Optimization */
+  .is-sr-optimized .sr-only-visible {
+    @apply sr-only;
+  }
+
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden border-0;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .is-large-text {
+    @apply text-xl;
+  }
+
+  .is-large-text h1 {
+    @apply text-3xl;
+  }
+
+  .is-large-text h2 {
+    @apply text-2xl;
+  }
+
+  .is-large-text p, .is-large-text span, .is-large-text div {
+    @apply leading-relaxed;
+  }
+
+  .hd-badge {
+    @apply text-[10px] px-2 py-0.5 rounded-full font-medium;
+  }
+  
+  .primary-button {
+    @apply px-4 py-2 bg-civic-accent text-white rounded-lg text-sm font-bold shadow-lg shadow-civic-accent/10 transition-all hover:bg-civic-accent/90 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2;
+    background-image: linear-gradient(135deg, var(--color-civic-accent) 0%, #1D4ED8 100%);
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 rounded-2xl shadow-xl;
+  }
+
+  .secondary-button {
+    @apply px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg text-sm font-bold transition-all hover:bg-slate-50 active:scale-95;
+  }
+
+  /* Chat specific high density styles */
+  .chat-msg-bot {
+    @apply bg-slate-100 p-3 rounded-tr-xl rounded-b-xl text-xs leading-relaxed text-slate-800;
+  }
+
+  .chat-msg-user {
+    @apply bg-[#2563EB] text-white p-3 rounded-tl-xl rounded-b-xl text-xs leading-relaxed;
+  }
+}
